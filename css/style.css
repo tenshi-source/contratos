@@ -138,6 +138,41 @@ body {
   accent-color: var(--dourado);
 }
 
+.pagamento-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.pagamento-campo input,
+.pagamento-campo select,
+.field-group input[type="number"],
+.field-group input[type="date"] {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--preto);
+  border: 1px solid var(--dourado-escuro);
+  border-radius: 6px;
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.pagamento-campo input:focus,
+.pagamento-campo select:focus {
+  outline: none;
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+.pagamento-calculado {
+  min-height: 24px;
+  color: var(--dourado-claro);
+  font-size: 0.95rem;
+  margin: 8px 0;
+}
+
 .servicos-lista {
   display: flex;
   flex-direction: column;

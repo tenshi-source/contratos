@@ -72,18 +72,84 @@
     return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
   }
 
-  function textoPagamento(valor) {
+  function formatarMoeda(valor) {
+    const numero = Number(valor);
+    if (!Number.isFinite(numero)) {
+      return "R$ 0,00";
+    }
+    return numero.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+  }
+
+  function formatarDataEvento(valor) {
+    if (!valor) {
+      return "";
+    }
+    const partes = valor.split("-");
+    if (partes.length !== 3) {
+      return valor;
+    }
+    return partes[2] + "/" + partes[1] + "/" + partes[0];
+  }
+
+  function textoPagamento(valor, valorTotal, dataEvento, quantidadeParcelas) {
+    const total = formatarMoeda(valorTotal);
+    const data = formatarDataEvento(dataEvento);
+    const parcelas = Number(quantidadeParcelas);
+
     switch (valor) {
       case "avista":
-        return "À vista";
+        return "À vista - " + total;
       case "reserva":
-        return "50% para reserva e o restante anteriormente ao evento";
+        const reserva = Number(valorTotal) * 0.5;
+        return "50% para reserva (" + formatarMoeda(reserva) +
+          ") e o restante anteriormente ao evento em " + (data || "data a definir") +
+          " (" + formatarMoeda(reserva) + ")";
       case "parcelado":
-        return "Parcelamento em até 12x sem juros";
+        if (!parcelas) {
+          return "Parcelamento em até 12x sem juros - " + total;
+        }
+        return parcelas + "x sem juros de " +
+          formatarMoeda(Number(valorTotal) / parcelas) + " - Total: " + total;
       default:
         return valor;
     }
   }
+
+  const valorTotalInput = document.getElementById("valorTotal");
+  const dataEventoInput = document.getElementById("dataEvento");
+  const parcelasCampo = document.getElementById("parcelasCampo");
+  const quantidadeParcelasInput = document.getElementById("quantidadeParcelas");
+  const pagamentoCalculado = document.getElementById("pagamentoCalculado");
+
+  function atualizarPagamento() {
+    const formData = new FormData(form);
+    const valorTotal = formData.get("valor_total") || "";
+    const dataEvento = formData.get("data_evento") || "";
+    const pagamento = formData.get("pagamento") || "";
+    const quantidadeParcelas = formData.get("quantidade_parcelas") || "";
+
+    const parcelado = pagamento === "parcelado";
+    parcelasCampo.style.display = parcelado ? "flex" : "none";
+    quantidadeParcelasInput.required = parcelado;
+    if (!parcelado) {
+      quantidadeParcelasInput.value = "";
+    }
+
+    pagamentoCalculado.textContent = pagamento
+      ? textoPagamento(pagamento, valorTotal, dataEvento, quantidadeParcelas)
+      : "";
+  }
+
+  valorTotalInput.addEventListener("input", atualizarPagamento);
+  dataEventoInput.addEventListener("change", atualizarPagamento);
+  quantidadeParcelasInput.addEventListener("change", atualizarPagamento);
+  form.querySelectorAll('input[name="pagamento"]').forEach(function (radio) {
+    radio.addEventListener("change", atualizarPagamento);
+  });
+  atualizarPagamento();
 
   btnDownload.addEventListener("click", function () {
     if (!form.checkValidity()) {
@@ -97,6 +163,9 @@
     const cpf = cpfRaw.replace(/\D/g, "");
     const endereco = formData.get("endereco") || "";
     const pagamento = formData.get("pagamento") || "";
+    const valorTotal = formData.get("valor_total") || "";
+    const dataEvento = formData.get("data_evento") || "";
+    const quantidadeParcelas = formData.get("quantidade_parcelas") || "";
     const servicos = formData.getAll("servico_selecionado").map(function (servico) {
       if (servico === "Cabine Fotográfica") {
         const tempo = formData.get("cabine_tempo");
@@ -318,7 +387,9 @@
       doc.setFont("helvetica", "normal");
       doc.setFontSize(11);
       doc.setTextColor(...preto);
-      doc.text(textoPagamento(pagamento), margem, y, {
+      doc.text("Data do evento: " + (formatarDataEvento(dataEvento) || "Não informada"), margem, y);
+      y += 7;
+      doc.text(textoPagamento(pagamento, valorTotal, dataEvento, quantidadeParcelas), margem, y, {
         align: "justify",
         maxWidth: larguraUtil,
       });
@@ -429,7 +500,9 @@
       doc.setFont("helvetica", "normal");
       doc.setFontSize(11);
       doc.setTextColor(...preto);
-      doc.text(textoPagamento(pagamento), margem, y, {
+      doc.text("Data do evento: " + (formatarDataEvento(dataEvento) || "Não informada"), margem, y);
+      y += 7;
+      doc.text(textoPagamento(pagamento, valorTotal, dataEvento, quantidadeParcelas), margem, y, {
         align: "justify",
         maxWidth: larguraUtil,
       });
