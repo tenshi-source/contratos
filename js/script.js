@@ -465,7 +465,7 @@
     }
 
     const logoImg = new Image();
-    logoImg.src = "assets/logo.png";
+    logoImg.src = "assets/logo.png?v=20261212logo";
     let contratoGerado = false;
 
     function executarGeracao(logoImage) {
