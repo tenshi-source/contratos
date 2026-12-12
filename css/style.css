@@ -90,7 +90,8 @@ body {
   color: var(--dourado);
 }
 
-.field-group input[type="text"] {
+.field-group input[type="text"],
+.field-group textarea {
   width: 100%;
   padding: 12px 14px;
   background: var(--preto);
@@ -102,10 +103,17 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.field-group input[type="text"]:focus {
+.field-group input[type="text"]:focus,
+.field-group textarea:focus {
   outline: none;
   border-color: var(--dourado);
   box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+.field-group textarea {
+  min-height: 320px;
+  resize: vertical;
+  line-height: 1.45;
 }
 
 .radio-group {

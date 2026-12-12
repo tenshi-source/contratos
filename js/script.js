@@ -64,6 +64,7 @@
     const endereco = formData.get("endereco") || "";
     const pagamento = formData.get("pagamento") || "";
     const servicos = formData.getAll("servico[]").filter((s) => s.trim() !== "");
+    const obrigacoes = formData.get("obrigacoes") || "";
 
     const dataAtual = new Date().toLocaleDateString("pt-BR", {
       day: "2-digit",
@@ -87,6 +88,49 @@
     const dourado = [197, 160, 89];
     const douradoEscuro = [143, 115, 68];
     const preto = [10, 10, 10];
+
+    function adicionarObrigacoes(doc, y) {
+      if (y > pageHeight - 35) {
+        doc.addPage();
+        y = margem;
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.setTextColor(...dourado);
+      doc.text("DAS OBRIGAÇÕES", margem, y);
+      y += 8;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(...preto);
+
+      const linhas = obrigacoes.split(/\r?\n/);
+      linhas.forEach(function (linha) {
+        const texto = linha.trim();
+        if (texto === "") {
+          y += 3;
+          return;
+        }
+
+        const partes = doc.splitTextToSize(texto, larguraUtil);
+        partes.forEach(function (parte) {
+          if (y > pageHeight - margem - 10) {
+            doc.addPage();
+            y = margem;
+          }
+          doc.text(parte, margem, y, { align: "justify", maxWidth: larguraUtil });
+          y += 5;
+        });
+      });
+
+      if (y > pageHeight - 55) {
+        doc.addPage();
+        y = margem;
+      }
+
+      return y + 8;
+    }
 
     // --- Logo no topo do PDF ---
     const logoImg = new Image();
@@ -186,7 +230,7 @@
         });
       }
 
-      y += 10;
+      y = adicionarObrigacoes(doc, y + 6);
 
       // Rodapé com data e assinatura
       doc.setDrawColor(...dourado);
@@ -304,7 +348,7 @@
         });
       }
 
-      y += 12;
+      y = adicionarObrigacoes(doc, y + 6);
 
       doc.setDrawColor(...dourado);
       doc.setLineWidth(0.5);

@@ -19,6 +19,7 @@ assets/logo.png     # Logo da empresa (IS Eventos e Personalizados)
   - 50% para reserva e o restante anteriormente ao evento
   - Parcelamento em até 12x sem juros
 - Lista dinâmica de serviços (adicionar/remover itens)
+- Texto editável de "Das obrigações" já preenchido com as cláusulas padrão
 - Download do contrato preenchido em PDF, com logo anexada e layout preto/dourado
 
 ## Publicar no GitHub Pages
