@@ -21,20 +21,35 @@ html {
 body {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   background:
-    radial-gradient(circle at 50% -20%, rgba(197, 160, 89, 0.14), transparent 34%),
-    linear-gradient(145deg, #080808 0%, #15120d 48%, #090909 100%);
+    radial-gradient(circle at 15% 12%, rgba(197, 160, 89, 0.11), transparent 24rem),
+    radial-gradient(circle at 85% 38%, rgba(197, 160, 89, 0.055), transparent 22rem),
+    linear-gradient(145deg, #070707 0%, #17140f 48%, #080808 100%);
   color: var(--branco);
   line-height: 1.6;
   min-height: 100vh;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(197, 160, 89, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 160, 89, 0.018) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
 }
 
 .site-header {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgba(197, 160, 89, 0.08), transparent 48%),
-    linear-gradient(180deg, #111111 0%, #080808 100%);
-  padding: 28px 20px 24px;
+    linear-gradient(135deg, rgba(197, 160, 89, 0.16), transparent 38%, rgba(197, 160, 89, 0.055)),
+    linear-gradient(180deg, #161515 0%, #080808 100%);
+  padding: 22px 20px 20px;
   text-align: center;
   border-bottom: 1px solid rgba(197, 160, 89, 0.55);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
@@ -52,12 +67,12 @@ body {
 }
 
 .logo {
-  width: 180px;
-  height: 150px;
+  width: 168px;
+  height: 138px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 10px;
-  filter: brightness(1.05) contrast(1.04) drop-shadow(0 8px 14px rgba(197, 160, 89, 0.18));
+  margin: 0 auto 6px;
+  filter: brightness(1.08) contrast(1.08) drop-shadow(0 10px 18px rgba(197, 160, 89, 0.24));
 }
 
 .site-header h1 {
@@ -73,24 +88,36 @@ body {
 }
 
 .container {
-  max-width: 820px;
-  margin: 48px auto;
+  max-width: 900px;
+  margin: 42px auto 64px;
   padding: 0 20px;
 }
 
 .card {
   position: relative;
+  overflow: hidden;
   background:
-    linear-gradient(145deg, rgba(197, 160, 89, 0.045), transparent 30%),
-    linear-gradient(180deg, rgba(25, 25, 25, 0.98), rgba(14, 14, 14, 0.98));
-  border: 1px solid rgba(197, 160, 89, 0.32);
-  border-radius: 14px;
-  padding: 32px;
-  margin-bottom: 24px;
+    linear-gradient(145deg, rgba(197, 160, 89, 0.075), transparent 24%),
+    linear-gradient(180deg, rgba(29, 28, 26, 0.98), rgba(14, 14, 14, 0.98));
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  border-radius: 16px;
+  padding: 34px;
+  margin-bottom: 22px;
   box-shadow:
-    0 18px 50px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    0 22px 58px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    inset 0 0 45px rgba(197, 160, 89, 0.018);
   backdrop-filter: blur(8px);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 34px;
+  width: 74px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dourado), transparent);
 }
 
 .card h2 {
@@ -99,10 +126,10 @@ body {
   background-clip: text;
   -webkit-background-clip: text;
   font-family: "Georgia", "Times New Roman", serif;
-  font-size: 1.45rem;
-  margin-bottom: 24px;
-  border-bottom: 1px solid rgba(197, 160, 89, 0.38);
-  padding-bottom: 12px;
+  font-size: 1.55rem;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.42);
+  padding-bottom: 13px;
   font-weight: normal;
   letter-spacing: 1px;
 }
@@ -126,21 +153,23 @@ body {
 .field-group input[type="text"],
 .field-group textarea {
   width: 100%;
-  padding: 12px 14px;
-  background: var(--preto);
-  border: 1px solid var(--dourado-escuro);
+  min-height: 48px;
+  padding: 13px 15px;
+  background: rgba(7, 7, 7, 0.88);
+  border: 1px solid rgba(197, 160, 89, 0.34);
   border-radius: 8px;
   color: var(--branco);
   font-family: inherit;
   font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.2s;
 }
 
 .field-group input[type="text"]:focus,
 .field-group textarea:focus {
   outline: none;
   border-color: var(--dourado);
-  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+  background: #0c0b09;
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.12), 0 10px 28px rgba(0, 0, 0, 0.22);
 }
 
 .field-group textarea {
@@ -160,8 +189,20 @@ body {
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  font-size: 1rem;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-size: 0.98rem;
   color: var(--branco);
+  border: 1px solid rgba(197, 160, 89, 0.14);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.16);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.radio-label:hover,
+.radio-label:has(input:checked) {
+  border-color: rgba(197, 160, 89, 0.58);
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.09), rgba(197, 160, 89, 0.025));
 }
 
 .radio-label input[type="radio"] {
@@ -182,10 +223,11 @@ body {
 .field-group input[type="number"],
 .field-group input[type="date"] {
   width: 100%;
-  padding: 12px 14px;
-  background: var(--preto);
-  border: 1px solid var(--dourado-escuro);
-  border-radius: 6px;
+  min-height: 48px;
+  padding: 13px 15px;
+  background: rgba(7, 7, 7, 0.88);
+  border: 1px solid rgba(197, 160, 89, 0.34);
+  border-radius: 8px;
   color: var(--branco);
   font-family: inherit;
   font-size: 1rem;
@@ -216,13 +258,25 @@ body {
   align-items: center;
   gap: 12px;
   cursor: pointer;
+  min-height: 48px;
+  padding: 10px 12px;
   color: var(--branco);
   font-size: 1rem;
+  border: 1px solid rgba(197, 160, 89, 0.14);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.check-label:hover,
+.check-label:has(input:checked) {
+  border-color: rgba(197, 160, 89, 0.58);
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.09), rgba(197, 160, 89, 0.025));
 }
 
 .check-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   accent-color: var(--dourado);
   flex: 0 0 auto;
 }
@@ -390,23 +444,111 @@ body {
   transform: translateY(0);
 }
 
+.check-label:has(input:checked),
+.radio-label:has(input:checked) {
+  box-shadow: inset 3px 0 0 var(--dourado);
+}
+
+.btn-adicionar,
+.btn-remover-bebida,
+.btn-download {
+  touch-action: manipulation;
+}
+
+@media (min-width: 700px) {
+  .radio-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .radio-group > label:first-child,
+  .pagamento-calculado {
+    grid-column: 1 / -1;
+  }
+
+  .radio-label {
+    align-self: stretch;
+  }
+
+  .servicos-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .servicos-lista > .detalhe-servico,
+  .servicos-lista > .detalhe-checkbox,
+  .servicos-lista > .field-note {
+    grid-column: 1 / -1;
+  }
+
+  .bebida-item {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 0.55fr) auto;
+  }
+}
+
 @media (max-width: 480px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .site-header {
+    padding: 16px 14px 16px;
+  }
+
   .logo {
-    width: 150px;
-    height: 125px;
+    width: 132px;
+    height: 112px;
+    margin-bottom: 4px;
   }
 
   .site-header h1 {
-    font-size: 1.5rem;
+    max-width: 320px;
+    margin: 0 auto;
+    font-size: 1.28rem;
+    line-height: 1.35;
+    letter-spacing: 1.8px;
+  }
+
+  .container {
+    margin: 24px auto 44px;
+    padding: 0 12px;
   }
 
   .card {
-    padding: 20px;
+    border-radius: 12px;
+    padding: 22px 16px;
+    margin-bottom: 16px;
+  }
+
+  .card::before {
+    left: 16px;
+  }
+
+  .card h2 {
+    font-size: 1.28rem;
+    margin-bottom: 20px;
+  }
+
+  .field-group input[type="text"],
+  .field-group textarea,
+  .pagamento-campo input,
+  .pagamento-campo select,
+  .field-group input[type="number"],
+  .field-group input[type="date"],
+  .detalhe-servico input {
+    font-size: 16px;
+  }
+
+  .radio-label,
+  .check-label {
+    min-height: 52px;
+    padding: 10px 11px;
   }
 
   .detalhe-servico,
   .detalhe-checkbox {
-    margin-left: 0;
+    margin-left: 6px;
+    margin-right: 6px;
   }
 
   .bebida-item {
@@ -415,6 +557,24 @@ body {
 
   .btn-remover-bebida {
     justify-self: end;
+  }
+
+  .actions {
+    position: sticky;
+    bottom: 10px;
+    z-index: 5;
+    margin: 18px 0 0;
+  }
+
+  .btn-download {
+    width: 100%;
+    justify-content: center;
+    min-height: 56px;
+    padding: 14px 18px;
+  }
+
+  .field-group textarea {
+    min-height: 260px;
   }
 }
 
