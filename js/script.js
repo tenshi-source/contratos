@@ -1,6 +1,7 @@
 (function () {
   const form = document.getElementById("contratoForm");
   const btnDownload = document.getElementById("btnDownload");
+  const bebidasContainer = document.getElementById("bebidasContainer");
 
   // Máscara de CPF: 000.000.000-00
   const cpfInput = document.getElementById("cpf");
@@ -40,6 +41,32 @@
     checkbox.addEventListener("change", atualizarDetalhesServicos);
   });
   atualizarDetalhesServicos();
+
+  function adicionarBebida() {
+    const item = document.createElement("div");
+    item.className = "bebida-item";
+    item.innerHTML =
+      '<div class="bebida-campo"><label>Marca</label>' +
+      '<input type="text" name="bebida_marca[]" placeholder="Marca do Chopp ou Vinho" maxlength="100" /></div>' +
+      '<div class="bebida-campo"><label>Quantidade em litros</label>' +
+      '<input type="number" name="bebida_litros[]" min="0.1" step="0.1" placeholder="Ex.: 20" /></div>' +
+      '<button type="button" class="btn-remover-bebida" onclick="removerBebida(this)">Remover</button>';
+    bebidasContainer.appendChild(item);
+    atualizarDetalhesServicos();
+  }
+
+  window.adicionarBebida = adicionarBebida;
+
+  window.removerBebida = function (btn) {
+    const itens = bebidasContainer.querySelectorAll(".bebida-item");
+    if (itens.length > 1) {
+      btn.closest(".bebida-item").remove();
+    } else {
+      itens[0].querySelectorAll("input").forEach(function (input) {
+        input.value = "";
+      });
+    }
+  };
 
   function formatarCPF(cpf) {
     return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
@@ -84,10 +111,17 @@
         return "DJ - Tempo: " + (tempo || "Não informado");
       }
       if (servico === "Reserva de Chopp/Vinho") {
-        const marca = formData.get("bebida_marca");
-        const litros = formData.get("bebida_litros");
-        return "Reserva de Chopp/Vinho - Marca: " + (marca || "Não informada") +
-          " - Quantidade: " + (litros ? litros + " litros" : "Não informada");
+        const marcas = formData.getAll("bebida_marca[]");
+        const litros = formData.getAll("bebida_litros[]");
+        const reservas = marcas.map(function (marca, i) {
+          if (!marca.trim() && !litros[i]) {
+            return null;
+          }
+          return "Marca: " + (marca.trim() || "Não informada") +
+            " - Quantidade: " + (litros[i] ? litros[i] + " litros" : "Não informada");
+        }).filter(Boolean);
+        return "Reserva de Chopp/Vinho" +
+          (reservas.length ? " - " + reservas.join("; ") : " - Não informada");
       }
       return servico;
     });

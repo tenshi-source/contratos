@@ -19,6 +19,7 @@ assets/logo.png     # Logo da empresa (I&S Personalizados)
   - 50% para reserva e o restante anteriormente ao evento
   - Parcelamento em até 12x sem juros
 - Seleção estruturada de serviços, brindes e seus detalhes opcionais
+- Reservas de Chopp/Vinho podem ser adicionadas várias vezes, com marca e litros diferentes
 - Texto editável de "Das obrigações" já preenchido com as cláusulas padrão
 - Download do contrato preenchido em PDF, com logo anexada e layout preto/dourado
 

@@ -210,6 +210,44 @@ body {
   font-size: 0.9rem;
 }
 
+.bebidas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bebida-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--dourado-escuro);
+  border-radius: 6px;
+}
+
+.bebida-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-remover-bebida {
+  background: transparent;
+  border: 1px solid var(--dourado-escuro);
+  color: var(--dourado);
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-remover-bebida:hover {
+  background: var(--dourado-escuro);
+  color: var(--branco);
+}
+
 .btn-remover {
   background: transparent;
   border: 1px solid var(--dourado-escuro);
@@ -294,6 +332,14 @@ body {
   .detalhe-servico,
   .detalhe-checkbox {
     margin-left: 0;
+  }
+
+  .bebida-item {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-remover-bebida {
+    justify-self: end;
   }
 }
 
