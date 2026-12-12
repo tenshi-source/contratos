@@ -1,7 +1,6 @@
 (function () {
   const form = document.getElementById("contratoForm");
   const btnDownload = document.getElementById("btnDownload");
-  const servicosContainer = document.getElementById("servicosContainer");
 
   // Máscara de CPF: 000.000.000-00
   const cpfInput = document.getElementById("cpf");
@@ -14,25 +13,33 @@
     e.target.value = valor;
   });
 
-  function adicionarServico() {
-    const item = document.createElement("div");
-    item.className = "servico-item";
-    item.innerHTML =
-      '<input type="text" name="servico[]" placeholder="Descreva o serviço" maxlength="200" />' +
-      '<button type="button" class="btn-remover" onclick="removerServico(this)">Remover</button>';
-    servicosContainer.appendChild(item);
+  function atualizarDetalhesServicos() {
+    document.querySelectorAll('.detalhe-servico[data-for], .detalhe-checkbox[data-for]').forEach(function (detalhe) {
+      const nome = detalhe.dataset.for;
+      const checkbox = Array.from(document.querySelectorAll('input[name="servico_selecionado"], input[name="brinde_selecionado"]'))
+        .find(function (item) {
+          return item.value === nome;
+        });
+      const ativo = checkbox && checkbox.checked;
+      detalhe.classList.toggle("is-visible", ativo);
+
+      detalhe.querySelectorAll("input").forEach(function (input) {
+        input.required = ativo && input.type !== "checkbox";
+        if (!ativo) {
+          if (input.type === "checkbox") {
+            input.checked = false;
+          } else {
+            input.value = "";
+          }
+        }
+      });
+    });
   }
 
-  window.removerServico = function (btn) {
-    const itens = servicosContainer.querySelectorAll(".servico-item");
-    if (itens.length > 1) {
-      btn.closest(".servico-item").remove();
-    } else {
-      btn.closest(".servico-item").querySelector('input[type="text"]').value = "";
-    }
-  };
-
-  window.adicionarServico = adicionarServico;
+  document.querySelectorAll('input[name="servico_selecionado"], input[name="brinde_selecionado"]').forEach(function (checkbox) {
+    checkbox.addEventListener("change", atualizarDetalhesServicos);
+  });
+  atualizarDetalhesServicos();
 
   function formatarCPF(cpf) {
     return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
@@ -63,7 +70,35 @@
     const cpf = cpfRaw.replace(/\D/g, "");
     const endereco = formData.get("endereco") || "";
     const pagamento = formData.get("pagamento") || "";
-    const servicos = formData.getAll("servico[]").filter((s) => s.trim() !== "");
+    const servicos = formData.getAll("servico_selecionado").map(function (servico) {
+      if (servico === "Cabine Fotográfica") {
+        const tempo = formData.get("cabine_tempo");
+        return "Cabine Fotográfica - Tempo: " + (tempo || "Não informado");
+      }
+      if (servico === "Robô de LED") {
+        const bazuca = formData.get("robo_bazuca");
+        return "Robô de LED" + (bazuca ? " - Com adicional de Bazuca" : "");
+      }
+      if (servico === "DJ") {
+        const tempo = formData.get("dj_tempo");
+        return "DJ - Tempo: " + (tempo || "Não informado");
+      }
+      if (servico === "Reserva de Chopp/Vinho") {
+        const marca = formData.get("bebida_marca");
+        const litros = formData.get("bebida_litros");
+        return "Reserva de Chopp/Vinho - Marca: " + (marca || "Não informada") +
+          " - Quantidade: " + (litros ? litros + " litros" : "Não informada");
+      }
+      return servico;
+    });
+    const brindes = formData.getAll("brinde_selecionado").map(function (brinde) {
+      if (brinde === "Copos Personalizados") {
+        const quantidade = formData.get("copos_quantidade");
+        return "Copos Personalizados - Quantidade: " + (quantidade || "Não informada") +
+          " - Cliente deverá enviar a arte";
+      }
+      return "Papelaria personalizada - Cliente deverá enviar a arte";
+    });
     const obrigacoes = formData.get("obrigacoes") || "";
 
     const dataAtual = new Date().toLocaleDateString("pt-BR", {
@@ -88,6 +123,42 @@
     const dourado = [197, 160, 89];
     const douradoEscuro = [143, 115, 68];
     const preto = [10, 10, 10];
+
+    function adicionarListaPDF(doc, titulo, itens, y) {
+      if (y > pageHeight - 35) {
+        doc.addPage();
+        y = margem;
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.setTextColor(...dourado);
+      doc.text(titulo, margem, y);
+      y += 8;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.setTextColor(...preto);
+
+      if (itens.length === 0) {
+        doc.text("Não informado.", margem, y);
+        return y + 8;
+      }
+
+      itens.forEach(function (item, i) {
+        const partes = doc.splitTextToSize((i + 1) + ". " + item, larguraUtil);
+        partes.forEach(function (parte) {
+          if (y > pageHeight - margem - 10) {
+            doc.addPage();
+            y = margem;
+          }
+          doc.text(parte, margem, y, { align: "justify", maxWidth: larguraUtil });
+          y += 7;
+        });
+      });
+
+      return y + 4;
+    }
 
     function adicionarObrigacoes(doc, y) {
       if (y > pageHeight - 35) {
@@ -210,26 +281,8 @@
       y += 12;
 
       // Lista de Serviços
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("SERVIÇOS CONTRATADOS", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
-
-      if (servicos.length === 0) {
-        doc.text("Não informado.", margem, y);
-        y += 8;
-      } else {
-        servicos.forEach(function (servico, i) {
-          doc.text((i + 1) + ". " + servico, margem, y);
-          y += 7;
-        });
-      }
-
+      y = adicionarListaPDF(doc, "SERVIÇOS CONTRATADOS", servicos, y);
+      y = adicionarListaPDF(doc, "BRINDES", brindes, y + 4);
       y = adicionarObrigacoes(doc, y + 6);
 
       // Rodapé com data e assinatura
@@ -328,26 +381,8 @@
       });
       y += 12;
 
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("SERVIÇOS CONTRATADOS", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
-
-      if (servicos.length === 0) {
-        doc.text("Não informado.", margem, y);
-        y += 8;
-      } else {
-        servicos.forEach(function (servico, i) {
-          doc.text((i + 1) + ". " + servico, margem, y);
-          y += 7;
-        });
-      }
-
+      y = adicionarListaPDF(doc, "SERVIÇOS CONTRATADOS", servicos, y);
+      y = adicionarListaPDF(doc, "BRINDES", brindes, y + 4);
       y = adicionarObrigacoes(doc, y + 6);
 
       doc.setDrawColor(...dourado);

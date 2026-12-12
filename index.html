@@ -51,13 +51,76 @@
 
       <section class="card">
         <h2>Lista de Serviços</h2>
-        <div id="servicosContainer" class="servicos-lista">
-          <div class="servico-item">
-            <input type="text" name="servico[]" placeholder="Descreva o serviço" maxlength="200" />
-            <button type="button" class="btn-remover" onclick="removerServico(this)">Remover</button>
+        <div class="servicos-lista">
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="Plataforma 360º" />
+            Plataforma 360º
+          </label>
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="Pista de LED 4x4" />
+            Pista de LED 4x4
+          </label>
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="Cabine Fotográfica" />
+            Cabine Fotográfica
+          </label>
+          <div class="detalhe-servico" data-for="Cabine Fotográfica">
+            <label for="cabineTempo">Tempo da Cabine Fotográfica</label>
+            <input type="text" id="cabineTempo" name="cabine_tempo" placeholder="Ex.: 3 horas" maxlength="50" />
+          </div>
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="Letreiro de LED" />
+            Letreiro de LED
+          </label>
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="Robô de LED" />
+            Robô de LED
+          </label>
+          <label class="check-label detalhe-checkbox" data-for="Robô de LED">
+            <input type="checkbox" name="robo_bazuca" value="Adicional de Bazuca" />
+            Com adicional de Bazuca
+          </label>
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="DJ" />
+            DJ
+          </label>
+          <div class="detalhe-servico" data-for="DJ">
+            <label for="djTempo">Tempo do DJ</label>
+            <input type="text" id="djTempo" name="dj_tempo" placeholder="Ex.: 5 horas" maxlength="50" />
+          </div>
+          <label class="check-label">
+            <input type="checkbox" name="servico_selecionado" value="Reserva de Chopp/Vinho" />
+            Reserva de Chopp/Vinho
+          </label>
+          <div class="detalhe-servico" data-for="Reserva de Chopp/Vinho">
+            <label for="bebidaMarca">Marca</label>
+            <input type="text" id="bebidaMarca" name="bebida_marca" placeholder="Marca do Chopp ou Vinho" maxlength="100" />
+            <label for="bebidaLitros">Quantidade em litros</label>
+            <input type="number" id="bebidaLitros" name="bebida_litros" min="0" step="0.1" placeholder="Ex.: 20" />
           </div>
         </div>
-        <button type="button" class="btn-adicionar" onclick="adicionarServico()">+ Adicionar serviço</button>
+      </section>
+
+      <section class="card">
+        <h2>Brindes</h2>
+        <div class="servicos-lista">
+          <label class="check-label">
+            <input type="checkbox" name="brinde_selecionado" value="Copos Personalizados" />
+            Copos Personalizados
+          </label>
+          <div class="detalhe-servico" data-for="Copos Personalizados">
+            <label for="coposQuantidade">Quantidade de copos</label>
+            <input type="number" id="coposQuantidade" name="copos_quantidade" min="1" step="1" placeholder="Ex.: 100" />
+            <p class="field-note">Cliente deverá enviar a arte.</p>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" name="brinde_selecionado" value="Papelaria personalizada" />
+            Papelaria personalizada
+          </label>
+          <div class="detalhe-servico" data-for="Papelaria personalizada">
+            <p class="field-note">Cliente deverá enviar a arte.</p>
+          </div>
+        </div>
       </section>
 
       <section class="card">

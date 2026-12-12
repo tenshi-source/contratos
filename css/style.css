@@ -143,14 +143,42 @@ body {
   gap: 12px;
 }
 
-.servico-item {
+.check-label {
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--branco);
+  font-size: 1rem;
 }
 
-.servico-item input[type="text"] {
-  flex: 1;
+.check-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--dourado);
+  flex: 0 0 auto;
+}
+
+.detalhe-servico {
+  display: none;
+  margin: -4px 0 8px 30px;
+  padding: 12px;
+  border-left: 2px solid var(--dourado-escuro);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detalhe-servico.is-visible {
+  display: flex;
+}
+
+.detalhe-servico label {
+  color: var(--branco);
+  font-size: 0.9rem;
+}
+
+.detalhe-servico input {
+  width: 100%;
   padding: 10px 12px;
   background: var(--preto);
   border: 1px solid var(--dourado-escuro);
@@ -160,10 +188,25 @@ body {
   font-size: 0.95rem;
 }
 
-.servico-item input[type="text"]:focus {
+.detalhe-servico input:focus {
   outline: none;
   border-color: var(--dourado);
   box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+.detalhe-checkbox {
+  margin: -4px 0 8px 30px;
+  display: none;
+  font-size: 0.9rem;
+}
+
+.detalhe-checkbox.is-visible {
+  display: flex;
+}
+
+.field-note {
+  color: var(--dourado-claro);
+  font-size: 0.9rem;
 }
 
 .btn-remover {
@@ -247,13 +290,9 @@ body {
     padding: 20px;
   }
 
-  .servico-item {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .btn-remover {
-    align-self: flex-end;
+  .detalhe-servico,
+  .detalhe-checkbox {
+    margin-left: 0;
   }
 }
 
