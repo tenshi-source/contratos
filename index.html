@@ -9,14 +9,43 @@
 </head>
 <body>
   <header class="site-header">
-    <img src="assets/logo.png" alt="Logo I&S Personalizados" class="logo" />
-    <h1>Contrato de Prestação de Serviços</h1>
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="I&S Personalizados">
+        <img src="assets/logo.png" alt="Logo I&S Personalizados" class="logo" />
+        <span class="brand-copy">
+          <strong>I&amp;S</strong>
+          <small>Personalizados</small>
+        </span>
+      </a>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        Contrato digital
+      </div>
+    </div>
   </header>
 
   <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">I&amp;S Personalizados</p>
+        <h1>Contrato de <span>Prestação de Serviços</span></h1>
+        <p class="hero-description">Complete os dados, selecione os serviços e gere um contrato personalizado em PDF.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <img src="assets/logo.png" alt="" />
+      </div>
+    </section>
+
     <form id="contratoForm" novalidate>
-      <section class="card">
+      <div class="form-grid">
+      <section class="card card-dados">
+        <div class="card-heading">
+          <span class="step-number">01</span>
+          <div>
+            <p class="card-kicker">Identificação</p>
         <h2>Dados do Contratante</h2>
+          </div>
+        </div>
         <div class="field-group">
           <label for="nome">Nome do Contratante <span class="required">*</span></label>
           <input type="text" id="nome" name="nome" required maxlength="150" />
@@ -31,8 +60,14 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card card-pagamento">
+        <div class="card-heading">
+          <span class="step-number">02</span>
+          <div>
+            <p class="card-kicker">Informações</p>
         <h2>Forma de Pagamento</h2>
+          </div>
+        </div>
         <div class="field-group radio-group">
           <label>Escolha a forma de pagamento <span class="required">*</span></label>
           <div class="pagamento-campo">
@@ -77,8 +112,14 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card card-servicos">
+        <div class="card-heading">
+          <span class="step-number">03</span>
+          <div>
+            <p class="card-kicker">Seleção</p>
         <h2>Lista de Serviços</h2>
+          </div>
+        </div>
         <div class="servicos-lista">
           <label class="check-label">
             <input type="checkbox" name="servico_selecionado" value="Plataforma 360º" />
@@ -139,8 +180,14 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card card-brindes">
+        <div class="card-heading">
+          <span class="step-number">04</span>
+          <div>
+            <p class="card-kicker">Extras</p>
         <h2>Brindes</h2>
+          </div>
+        </div>
         <div class="servicos-lista">
           <label class="check-label">
             <input type="checkbox" name="brinde_selecionado" value="Copos Personalizados" />
@@ -161,8 +208,14 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card card-obrigacoes">
+        <div class="card-heading">
+          <span class="step-number">05</span>
+          <div>
+            <p class="card-kicker">Contrato</p>
         <h2>Das Obrigações</h2>
+          </div>
+        </div>
         <div class="field-group">
           <label for="obrigacoes">Texto das obrigações</label>
           <textarea id="obrigacoes" name="obrigacoes" rows="18">3.1 Em caso tenha algum problema, por parte do cliente, com troca de data do evento será reagendada, precisando verificar
@@ -184,6 +237,7 @@ artes, montagem em até uma semana antes do evento, com aprovação do solicitan
 posteriormente</textarea>
         </div>
       </section>
+      </div>
 
       <div class="actions">
         <button type="button" class="btn-download" id="btnDownload">Baixar Contrato em PDF</button>
