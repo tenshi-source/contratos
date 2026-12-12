@@ -311,8 +311,12 @@
     logoImg.src = "assets/logo.png";
 
     logoImg.onload = function () {
-      const logoLargura = 50;
-      const logoAltura = (logoImg.height * logoLargura) / logoImg.width;
+      const logoLargura = 34;
+      const proporcao = logoImg.height / logoImg.width;
+      let logoAltura = logoLargura * proporcao;
+      if (logoAltura > 48) {
+        logoAltura = 48;
+      }
       doc.addImage(
         logoImg,
         "PNG",
