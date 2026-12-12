@@ -247,6 +247,16 @@
       );
       y += 14;
 
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text(
+        "Contratada: I&S PERSONALIZADOS, inscrita no CNPJ 38.191.188/0001-75.",
+        margem,
+        y,
+        { align: "justify", maxWidth: larguraUtil }
+      );
+      y += 12;
+
       // Dados do Contratante
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13);
@@ -296,7 +306,7 @@
       doc.setTextColor(...douradoEscuro);
       doc.text("Emitido em " + dataAtual, margem, y);
       doc.text(
-        "IS Eventos e Personalizados",
+        "I&S Personalizados",
         pageWidth - margem,
         y,
         { align: "right" }
@@ -351,6 +361,16 @@
       y += 16;
 
       doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text(
+        "Contratada: I&S PERSONALIZADOS, inscrita no CNPJ 38.191.188/0001-75.",
+        margem,
+        y,
+        { align: "justify", maxWidth: larguraUtil }
+      );
+      y += 12;
+
+      doc.setFont("helvetica", "bold");
       doc.setFontSize(13);
       doc.setTextColor(...dourado);
       doc.text("DADOS DO CONTRATANTE", margem, y);
@@ -399,7 +419,7 @@
       doc.setFontSize(9);
       doc.setTextColor(...douradoEscuro);
       doc.text("Emitido em " + dataAtual, margem, y);
-      doc.text("IS Eventos e Personalizados", pageWidth - margem, y, {
+      doc.text("I&S Personalizados", pageWidth - margem, y, {
         align: "right",
       });
       y += 14;

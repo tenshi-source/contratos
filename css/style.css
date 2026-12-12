@@ -35,6 +35,7 @@ body {
 
 .logo {
   width: 220px;
+  max-height: 260px;
   height: auto;
   display: block;
   margin: 0 auto 20px;

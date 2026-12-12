@@ -8,7 +8,7 @@ Site estático para GitHub Pages que gera um contrato de prestação de serviço
 index.html          # Página principal com o formulário
 css/style.css       # Estética preta e dourada
 js/script.js        # Geração do PDF com jsPDF
-assets/logo.png     # Logo da empresa (IS Eventos e Personalizados)
+assets/logo.png     # Logo da empresa (I&S Personalizados)
 ```
 
 ## Funcionalidades
