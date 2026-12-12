@@ -23,6 +23,7 @@ assets/logo.png     # Logo da empresa (I&S Personalizados)
 - Data do evento, valor total e cálculos automáticos para à vista, 50/50 e parcelamento em até 12x
 - Estética preta e dourada com gradientes, cartões refinados e logo responsiva
 - Interface editorial responsiva com grade horizontal no computador e fluxo vertical no celular
+- PDF preto e dourado com capa elegante, cartões informativos, marca e assinaturas
 - Texto editável de "Das obrigações" já preenchido com as cláusulas padrão
 - Download do contrato preenchido em PDF, com logo anexada e layout preto/dourado
 

@@ -256,327 +256,204 @@
     const margem = 20;
     const larguraUtil = pageWidth - margem * 2;
 
-    // Cores da empresa (preto e dourado)
     const dourado = [197, 160, 89];
-    const douradoEscuro = [143, 115, 68];
-    const preto = [10, 10, 10];
+    const douradoClaro = [238, 214, 159];
+    const douradoEscuro = [116, 88, 45];
+    const preto = [12, 12, 12];
+    const cinza = [210, 207, 198];
+    const painel = [24, 24, 22];
 
-    function adicionarListaPDF(doc, titulo, itens, y) {
-      if (y > pageHeight - 35) {
-        doc.addPage();
-        y = margem;
-      }
+    function prepararPagina() {
+      doc.setFillColor(...preto);
+      doc.rect(0, 0, pageWidth, pageHeight, "F");
 
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text(titulo, margem, y);
-      y += 8;
+      doc.setFillColor(22, 20, 16);
+      doc.rect(0, 0, pageWidth, 16, "F");
+      doc.setFillColor(...douradoEscuro);
+      doc.rect(0, 15.5, pageWidth, 0.8, "F");
 
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
+      doc.setDrawColor(...douradoEscuro);
+      doc.setLineWidth(0.5);
+      doc.line(0, 42, pageWidth - 35, 0);
+      doc.line(pageWidth - 24, pageHeight, 145, 170);
 
-      if (itens.length === 0) {
-        doc.text("Não informado.", margem, y);
-        return y + 8;
-      }
-
-      itens.forEach(function (item, i) {
-        const partes = doc.splitTextToSize((i + 1) + ". " + item, larguraUtil);
-        partes.forEach(function (parte) {
-          if (y > pageHeight - margem - 10) {
-            doc.addPage();
-            y = margem;
-          }
-          doc.text(parte, margem, y, { align: "justify", maxWidth: larguraUtil });
-          y += 7;
-        });
-      });
-
-      return y + 4;
-    }
-
-    function adicionarObrigacoes(doc, y) {
-      if (y > pageHeight - 35) {
-        doc.addPage();
-        y = margem;
-      }
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("DAS OBRIGAÇÕES", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9);
-      doc.setTextColor(...preto);
-
-      const linhas = obrigacoes.split(/\r?\n/);
-      linhas.forEach(function (linha) {
-        const texto = linha.trim();
-        if (texto === "") {
-          y += 3;
-          return;
-        }
-
-        const partes = doc.splitTextToSize(texto, larguraUtil);
-        partes.forEach(function (parte) {
-          if (y > pageHeight - margem - 10) {
-            doc.addPage();
-            y = margem;
-          }
-          doc.text(parte, margem, y, { align: "justify", maxWidth: larguraUtil });
-          y += 5;
-        });
-      });
-
-      if (y > pageHeight - 55) {
-        doc.addPage();
-        y = margem;
-      }
-
-      return y + 8;
-    }
-
-    // --- Logo no topo do PDF ---
-    const logoImg = new Image();
-    logoImg.src = "assets/logo.png";
-
-    logoImg.onload = function () {
-      const logoLargura = 34;
-      const proporcao = logoImg.height / logoImg.width;
-      let logoAltura = logoLargura * proporcao;
-      if (logoAltura > 48) {
-        logoAltura = 48;
-      }
-      doc.addImage(
-        logoImg,
-        "PNG",
-        (pageWidth - logoLargura) / 2,
-        margem,
-        logoLargura,
-        logoAltura
-      );
-
-      let y = margem + logoAltura + 12;
-
-      // Linha decorativa dourada
       doc.setDrawColor(...dourado);
-      doc.setLineWidth(0.8);
-      doc.line(margem, y, pageWidth - margem, y);
-      y += 10;
+      doc.setLineWidth(0.25);
+      doc.line(margem, pageHeight - 14, pageWidth - margem, pageHeight - 14);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.setTextColor(...dourado);
+      doc.text("I&S PERSONALIZADOS  |  CONTRATO DIGITAL", margem, pageHeight - 8);
+    }
 
-      // Título
+    function novaPagina() {
+      doc.addPage();
+      prepararPagina();
+      return 24;
+    }
+
+    function garantirEspaco(y, altura) {
+      if (y + altura <= pageHeight - 22) {
+        return y;
+      }
+      return novaPagina();
+    }
+
+    function calcularLinhas(textos, fontSize, largura) {
+      doc.setFontSize(fontSize);
+      let total = 0;
+      textos.forEach(function (texto) {
+        const linhas = doc.splitTextToSize(texto, largura);
+        total += linhas.length;
+      });
+      return total;
+    }
+
+    function adicionarSecao(titulo, linhasTexto, y, config) {
+      const opcoes = config || {};
+      const fontSize = opcoes.fontSize || 9.5;
+      const lineHeight = opcoes.lineHeight || 5.3;
+      const larguraInterna = larguraUtil - 18;
+
+      doc.setFont("helvetica", "normal");
+      const quantidadeLinhas = calcularLinhas(linhasTexto, fontSize, larguraInterna);
+      const altura = 18 + quantidadeLinhas * lineHeight;
+      y = garantirEspaco(y, altura);
+
+      doc.setFillColor(...painel);
+      doc.roundedRect(margem, y, larguraUtil, altura, 3, 3, "F");
+      doc.setDrawColor(...douradoEscuro);
+      doc.setLineWidth(0.35);
+      doc.roundedRect(margem, y, larguraUtil, altura, 3, 3, "S");
+
+      doc.setFillColor(...dourado);
+      doc.rect(margem, y + 7, 2.2, 10, "F");
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.setTextColor(...douradoClaro);
+      doc.text(titulo, margem + 8, y + 9);
+
+      let textoY = y + 16;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(fontSize);
+      doc.setTextColor(...cinza);
+
+      linhasTexto.forEach(function (linha) {
+        const partes = doc.splitTextToSize(linha, larguraInterna);
+        partes.forEach(function (parte) {
+          doc.text(parte, margem + 8, textoY, { align: "left" });
+          textoY += lineHeight;
+        });
+      });
+
+      return y + altura + 5;
+    }
+
+    function adicionarTitulo(logoImage) {
+      prepararPagina();
+
+      if (logoImage) {
+        const logoLargura = 42;
+        const proporcao = logoImage.height / logoImage.width;
+        const logoAltura = Math.min(48, logoLargura * proporcao);
+        doc.addImage(
+          logoImage,
+          "PNG",
+          (pageWidth - logoLargura) / 2,
+          20,
+          logoLargura,
+          logoAltura
+        );
+      }
+
+      let y = 68;
       doc.setFont("helvetica", "bold");
       doc.setFontSize(20);
-      doc.setTextColor(...dourado);
-      doc.text("CONTRATO DE PRESTAÇÃO DE SERVIÇOS", pageWidth / 2, y, {
-        align: "center",
-      });
-      y += 10;
+      doc.setTextColor(...douradoClaro);
+      doc.text("CONTRATO DE PRESTAÇÃO DE SERVIÇOS", pageWidth / 2, y, { align: "center" });
 
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(...preto);
-      doc.text(
-        "Contratante e Contratado, neste ato contratantes, têm entre si justo e contratado o presente contrato, que se regerá pelas cláusulas seguintes:",
-        margem,
-        y,
-        { align: "justify", maxWidth: larguraUtil }
-      );
-      y += 14;
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.text(
-        "Contratada: I&S PERSONALIZADOS, inscrita no CNPJ 38.191.188/0001-75.",
-        margem,
-        y,
-        { align: "justify", maxWidth: larguraUtil }
-      );
-      y += 12;
-
-      // Dados do Contratante
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("DADOS DO CONTRATANTE", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
-      doc.text("Nome: " + nome, margem, y);
-      y += 7;
-      doc.text("CPF: " + formatarCPF(cpf), margem, y);
-      y += 7;
-      doc.text("Endereço: " + endereco, margem, y);
-      y += 12;
-
-      // Forma de Pagamento
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("FORMA DE PAGAMENTO", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
-      doc.text("Data do evento: " + (formatarDataEvento(dataEvento) || "Não informada"), margem, y);
-      y += 7;
-      doc.text(textoPagamento(pagamento, valorTotal, dataEvento, quantidadeParcelas), margem, y, {
-        align: "justify",
-        maxWidth: larguraUtil,
-      });
-      y += 12;
-
-      // Lista de Serviços
-      y = adicionarListaPDF(doc, "SERVIÇOS CONTRATADOS", servicos, y);
-      y = adicionarListaPDF(doc, "BRINDES", brindes, y + 4);
-      y = adicionarObrigacoes(doc, y + 6);
-
-      // Rodapé com data e assinatura
       doc.setDrawColor(...dourado);
-      doc.setLineWidth(0.5);
+      doc.setLineWidth(0.8);
+      doc.line(margem + 18, y + 5, pageWidth - margem - 18, y + 5);
+
+      y += 16;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(...cinza);
+      doc.text(
+        "Contratante e Contratado firmam o presente contrato mediante as cláusulas descritas neste documento.",
+        margem,
+        y,
+        { align: "center", maxWidth: larguraUtil }
+      );
+
+      y += 9;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.setTextColor(...douradoClaro);
+      doc.text(
+        "Contratada: I&S PERSONALIZADOS, CNPJ 38.191.188/0001-75.",
+        pageWidth / 2,
+        y,
+        { align: "center" }
+      );
+
+      return y + 12;
+    }
+
+    function gerarContrato(logoImage) {
+      let y = adicionarTitulo(logoImage);
+
+      y = adicionarSecao("DADOS DO CONTRATANTE", [
+        "Contratante: " + nome,
+        "CPF: " + formatarCPF(cpf),
+        "Endereço do local: " + endereco,
+      ], y);
+
+      y = adicionarSecao("DADOS DO EVENTO", [
+        "Data do evento: " + (formatarDataEvento(dataEvento) || "Não informada"),
+        textoPagamento(pagamento, valorTotal, dataEvento, quantidadeParcelas),
+      ], y);
+
+      const linhasServicos = servicos.length
+        ? servicos.map(function (servico, i) { return (i + 1) + ". " + servico; })
+        : ["Não informado."];
+      y = adicionarSecao("SERVIÇOS CONTRATADOS", linhasServicos, y);
+
+      const linhasBrindes = brindes.length
+        ? brindes.map(function (brinde, i) { return (i + 1) + ". " + brinde; })
+        : ["Não informado."];
+      y = adicionarSecao("BRINDES", linhasBrindes, y);
+
+      y = adicionarSecao("DAS OBRIGAÇÕES", obrigacoes.split(/\r?\n/).filter(function (linha) {
+        return linha.trim();
+      }), y, { fontSize: 8.5, lineHeight: 4.7 });
+
+      y = garantirEspaco(y, 48);
+      doc.setDrawColor(...douradoEscuro);
+      doc.setLineWidth(0.35);
       doc.line(margem, y, pageWidth - margem, y);
-      y += 10;
+      y += 12;
 
       doc.setFont("helvetica", "italic");
-      doc.setFontSize(9);
-      doc.setTextColor(...douradoEscuro);
+      doc.setFontSize(8);
+      doc.setTextColor(...douradoClaro);
       doc.text("Emitido em " + dataAtual, margem, y);
-      doc.text(
-        "I&S Personalizados",
-        pageWidth - margem,
-        y,
-        { align: "right" }
-      );
-      y += 12;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(...preto);
-      doc.text("_______________________________", margem, y);
-      doc.text("_______________________________", pageWidth / 2 + 10, y);
-      y += 7;
-      doc.text("Contratante", margem, y);
-      doc.text("Contratado", pageWidth / 2 + 10, y);
-
-      // Nome do arquivo com nome do contratante
-      const nomeArquivo = (nome || "contrato")
-        .toLowerCase()
-        .replace(/\s+/g, "_")
-        .replace(/[^a-z0-9_]/g, "") +
-        "_contrato.pdf";
-
-      doc.save(nomeArquivo);
-    };
-
-    logoImg.onerror = function () {
-      // Se a logo não carregar, gera o PDF sem a imagem
-      let y = margem;
-
-      doc.setDrawColor(...dourado);
-      doc.setLineWidth(0.8);
-      doc.line(margem, y, pageWidth - margem, y);
-      y += 12;
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(20);
-      doc.setTextColor(...dourado);
-      doc.text("CONTRATO DE PRESTAÇÃO DE SERVIÇOS", pageWidth / 2, y, {
-        align: "center",
-      });
-      y += 14;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(...preto);
-      doc.text(
-        "Contratante e Contratado, neste ato contratantes, têm entre si justo e contratado o presente contrato, que se regerá pelas cláusulas seguintes:",
-        margem,
-        y,
-        { align: "justify", maxWidth: larguraUtil }
-      );
+      doc.text("I&S Personalizados", pageWidth - margem, y, { align: "right" });
       y += 16;
 
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.text(
-        "Contratada: I&S PERSONALIZADOS, inscrita no CNPJ 38.191.188/0001-75.",
-        margem,
-        y,
-        { align: "justify", maxWidth: larguraUtil }
-      );
-      y += 12;
+      doc.setDrawColor(...cinza);
+      doc.setLineWidth(0.45);
+      doc.line(margem, y, margem + 62, y);
+      doc.line(pageWidth - margem - 62, y, pageWidth - margem, y);
+      y += 6;
 
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("DADOS DO CONTRATANTE", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
-      doc.text("Nome: " + nome, margem, y);
-      y += 7;
-      doc.text("CPF: " + formatarCPF(cpf), margem, y);
-      y += 7;
-      doc.text("Endereço: " + endereco, margem, y);
-      y += 12;
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.setTextColor(...dourado);
-      doc.text("FORMA DE PAGAMENTO", margem, y);
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.setTextColor(...preto);
-      doc.text("Data do evento: " + (formatarDataEvento(dataEvento) || "Não informada"), margem, y);
-      y += 7;
-      doc.text(textoPagamento(pagamento, valorTotal, dataEvento, quantidadeParcelas), margem, y, {
-        align: "justify",
-        maxWidth: larguraUtil,
-      });
-      y += 12;
-
-      y = adicionarListaPDF(doc, "SERVIÇOS CONTRATADOS", servicos, y);
-      y = adicionarListaPDF(doc, "BRINDES", brindes, y + 4);
-      y = adicionarObrigacoes(doc, y + 6);
-
-      doc.setDrawColor(...dourado);
-      doc.setLineWidth(0.5);
-      doc.line(margem, y, pageWidth - margem, y);
-      y += 12;
-
-      const dataAtual = new Date().toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-      });
-      doc.setFont("helvetica", "italic");
       doc.setFontSize(9);
-      doc.setTextColor(...douradoEscuro);
-      doc.text("Emitido em " + dataAtual, margem, y);
-      doc.text("I&S Personalizados", pageWidth - margem, y, {
-        align: "right",
-      });
-      y += 14;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(...preto);
-      doc.text("_______________________________", margem, y);
-      doc.text("_______________________________", pageWidth / 2 + 10, y);
-      y += 7;
-      doc.text("Contratante", margem, y);
-      doc.text("Contratado", pageWidth / 2 + 10, y);
+      doc.setTextColor(...cinza);
+      doc.text("CONTRATANTE", margem, y);
+      doc.text("CONTRATADO", pageWidth - margem, y, { align: "right" });
 
       const nomeArquivo = (nome || "contrato")
         .toLowerCase()
@@ -585,6 +462,28 @@
         "_contrato.pdf";
 
       doc.save(nomeArquivo);
+    }
+
+    const logoImg = new Image();
+    logoImg.src = "assets/logo.png";
+    let contratoGerado = false;
+
+    function executarGeracao(logoImage) {
+      if (contratoGerado) {
+        return;
+      }
+      contratoGerado = true;
+      gerarContrato(logoImage);
+    }
+
+    logoImg.onload = function () {
+      executarGeracao(logoImg);
     };
+    logoImg.onerror = function () {
+      executarGeracao(null);
+    };
+    setTimeout(function () {
+      executarGeracao(null);
+    }, 800);
   });
 })();
