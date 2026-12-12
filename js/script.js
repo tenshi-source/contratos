@@ -42,6 +42,32 @@
   });
   atualizarDetalhesServicos();
 
+  const progressItems = document.querySelectorAll(".progress-item");
+  const progressTargets = document.querySelectorAll(".card[id]");
+
+  if ("IntersectionObserver" in window) {
+    const progressObserver = new IntersectionObserver(function (entries) {
+      const visible = entries
+        .filter(function (entry) { return entry.isIntersecting; })
+        .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; })[0];
+
+      if (!visible) {
+        return;
+      }
+
+      progressItems.forEach(function (item) {
+        item.classList.toggle("is-active", item.getAttribute("href") === "#" + visible.target.id);
+      });
+    }, {
+      rootMargin: "-18% 0px -58% 0px",
+      threshold: [0.1, 0.25, 0.5],
+    });
+
+    progressTargets.forEach(function (target) {
+      progressObserver.observe(target);
+    });
+  }
+
   function adicionarBebida() {
     const item = document.createElement("div");
     item.className = "bebida-item";
@@ -156,6 +182,14 @@
       form.reportValidity();
       return;
     }
+
+    const textoOriginal = btnDownload.textContent;
+    btnDownload.disabled = true;
+    btnDownload.textContent = "Gerando contrato...";
+    setTimeout(function () {
+      btnDownload.disabled = false;
+      btnDownload.textContent = textoOriginal;
+    }, 1400);
 
     const formData = new FormData(form);
     const nome = formData.get("nome") || "";

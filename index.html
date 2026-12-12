@@ -36,9 +36,17 @@
       </div>
     </section>
 
+    <nav class="form-progress" aria-label="Etapas do contrato">
+      <a href="#dados" class="progress-item is-active"><span>01</span><strong>Dados</strong></a>
+      <a href="#pagamento" class="progress-item"><span>02</span><strong>Pagamento</strong></a>
+      <a href="#servicos" class="progress-item"><span>03</span><strong>Serviços</strong></a>
+      <a href="#brindes" class="progress-item"><span>04</span><strong>Brindes</strong></a>
+      <a href="#obrigacoes" class="progress-item"><span>05</span><strong>Obrigações</strong></a>
+    </nav>
+
     <form id="contratoForm" novalidate>
       <div class="form-grid">
-      <section class="card card-dados">
+      <section class="card card-dados" id="dados">
         <div class="card-heading">
           <span class="step-number">01</span>
           <div>
@@ -60,7 +68,7 @@
         </div>
       </section>
 
-      <section class="card card-pagamento">
+      <section class="card card-pagamento" id="pagamento">
         <div class="card-heading">
           <span class="step-number">02</span>
           <div>
@@ -112,7 +120,7 @@
         </div>
       </section>
 
-      <section class="card card-servicos">
+      <section class="card card-servicos" id="servicos">
         <div class="card-heading">
           <span class="step-number">03</span>
           <div>
@@ -180,7 +188,7 @@
         </div>
       </section>
 
-      <section class="card card-brindes">
+      <section class="card card-brindes" id="brindes">
         <div class="card-heading">
           <span class="step-number">04</span>
           <div>
@@ -208,7 +216,7 @@
         </div>
       </section>
 
-      <section class="card card-obrigacoes">
+      <section class="card card-obrigacoes" id="obrigacoes">
         <div class="card-heading">
           <span class="step-number">05</span>
           <div>
